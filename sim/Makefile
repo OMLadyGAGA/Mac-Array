@@ -2,13 +2,14 @@ VERILATOR = verilator
 TOP      = MacArrayTop
 VERILOG  = ../generated/$(TOP).v
 
-CFLAGS   = -std=c++17
+CFLAGS   = -O3 -flto -std=c++17
 
 all: sim_mac_array
 
 sim_mac_array: $(VERILOG) tb_mac_array.cpp
 	$(VERILATOR) --cc $(VERILOG) \
 	  --exe tb_mac_array.cpp \
+	  --trace --trace-structs \
 	  -CFLAGS "$(CFLAGS)" \
 	  -o sim_mac_array
 	$(MAKE) -C obj_dir -f V$(TOP).mk

@@ -53,7 +53,6 @@ sudo apt install -y \
 ### Verilator version check
 ```
 verilator --version
-
 ```
 
 
@@ -132,6 +131,41 @@ Cycle  2: accOut = [     24     30 ;     36     45 ]
 ```
 
 
+### To Enable Waveform
+
+Add a command-line option:
+
+```
+./sim_mac_array +wave        # enable waveform
+./sim_mac_array              # no waveform
+```
+OR environment variable:
+```
+WAVE=1 ./sim_mac_array
+```
+
+### Waveform enabled by flag
+
+Waveform disabled (fast)
+```
+make run
+```
+
+Waveform enabled by flag
+```
+./obj_dir/sim_mac_array +wave
+```
+
+or:
+
+```
+make run ARGS=+wave
+```
+
+View with:
+```
+gtkwave dump.vcd
+```
 
 ### File Overview
 `MacArrayTop.scala`
@@ -175,3 +209,4 @@ Simple C++ testbench:
 - feeds inputs to MAC array
 - prints accumulator matrix per cycle
 
+Token: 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
